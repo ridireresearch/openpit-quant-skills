@@ -1,0 +1,29 @@
+{
+  "name": "openpit-quant-skills",
+  "owner": {
+    "name": "Ridire Research",
+    "email": "adam@ridireresearch.com"
+  },
+  "metadata": {
+    "description": "8 institutional point-in-time quantitative research skills for OpenPIT MCP — autonomous quant backtesting, survivorship audits, 506-column ML Parquet pipelines, forensic short screening, smart-money flows, and macro liquidity regimes.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "openpit-quant",
+      "description": "Complete OpenPIT quant research skill pack (AutoQuant orchestrator + 7 specialized PIT domain skills) powered by https://api.ridireresearch.com/mcp.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./00-openpit-autoquant",
+        "./01-pit-survivorship-audit",
+        "./02-ml-tabular-parquet-pipeline",
+        "./03-global-factor-backtesting",
+        "./04-forensic-short-screening",
+        "./05-smart-money-flow-signals",
+        "./06-macro-liquidity-regime",
+        "./07-quant-ic-memo"
+      ]
+    }
+  ]
+}
