@@ -7,7 +7,7 @@ You are connecting an AI coding or research agent (**Claude Code, Claude Desktop
 ## Step 1 — Configure the Hosted OpenPIT MCP Server
 
 Ask the user for their OpenPIT API key (`op_demo_...`, `op_pro_...`, `op_btq_...`, or `op_inst_...`). If they do not have one yet, direct them to:
-- **3-Day Free Trial:** https://openpit.ridireresearch.com/#trial
+- **3-Day Free Trial:** https://openpit.ridireresearch.com/#demo
 - **Self-Serve Pro ($99/mo or $990/yr):** https://openpit.ridireresearch.com/#pricing
 
 Add the following remote Streamable HTTP MCP server to the user's client config (Claude Desktop, Cursor `~/.cursor/mcp.json`, Claude Code `.mcp.json`, or equivalent):
@@ -43,6 +43,10 @@ Load domain-specific skills on demand via `resources/read`:
 - `openpit://skills/smart-money-flow-signals` — 13F crowding/QoQ deltas, N-PORT short-to-long, Form 4 cluster buys, Schedule 13D activists & FINRA short/dark-pool flows
 - `openpit://skills/macro-liquidity-regime` — 171 FRED-canonical PIT macro series (1854–2026) & 183 benchmarks (1885–2026)
 - `openpit://skills/quant-ic-memo` — Institutional IC memo & single-name PIT tearsheet format
+- `openpit://skills/earnings-guidance-nlp` — PIT earnings drift (PEAD), management guidance revisions, broker target drift & YoY 10-K/10-Q Risk-Factor textual diffs
+- `openpit://skills/credit-distress-refinancing` — 24M debt refinancing walls, interest coverage stress & Altman Z / Beneish M screens conditioned on PIT HY spreads
+- `openpit://skills/event-driven-activist-policy` — Schedule 13D activist campaigns, M&A/spinoffs, federal contract awards, Phase 2/3 clinical trials & corporate lobbying
+- `openpit://skills/peer-comps-valuation` — US/global public trading comps tables, 5Y-10Y PIT multiple bands, segment breakdowns & pay-for-performance audits
 
 ---
 

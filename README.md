@@ -1,6 +1,6 @@
 # OpenPIT Quant Skills
 
-> **8 institutional point-in-time quantitative research skills for Claude Code, Cursor, Codex, and MCP agents — powered by [Ridire Research OpenPIT](https://openpit.ridireresearch.com/)**
+> **12 institutional point-in-time quantitative research skills for Claude Code, Cursor, Codex, and MCP agents, powered by [Ridire Research OpenPIT](https://openpit.ridireresearch.com/)**
 
 OpenPIT exposes **76 point-in-time financial data tools**, **35-year survivorship-free index histories** (`DJI` 1979+, `SPX` 1993+, `MID` 1995+, `NDX` 1996+, `RAY` 2005+), **171 FRED-canonical PIT macro series** (1854–2026), and **1-call 506-column ML Parquet panels** over a single remote MCP endpoint (`https://api.ridireresearch.com/mcp`).
 
@@ -37,12 +37,16 @@ Every skill in this repository is also served live over your hosted OpenPIT MCP 
 | `openpit://skills/smart-money-flow-signals` | **Smart-Money Flow Signals** | 13F crowding & QoQ deltas, N-PORT short-to-long, Form 4 cluster buys, FINRA short & dark pool |
 | `openpit://skills/macro-liquidity-regime` | **Macro Liquidity Regime** | 171 PIT FRED series (`NET_LIQUIDITY`, `T10Y2Y`, `SAHMREALTIME`, `BAA10Y`) & 183 benchmarks |
 | `openpit://skills/quant-ic-memo` | **Quant IC Memo & Tearsheet** | Structured institutional IC memos and single-name PIT tearsheets with provenance footers |
+| `openpit://skills/earnings-guidance-nlp` | **Earnings Drift & Filing NLP** | PIT PEAD event studies, management guidance revisions, broker drift, and 10-K/10-Q Risk-Factor diffs |
+| `openpit://skills/credit-distress-refinancing` | **Credit Stress & Refinancing Wall** | 24M debt maturity cliffs, interest coverage stress, and Altman Z / Beneish M screens vs. HY OAS |
+| `openpit://skills/event-driven-activist-policy` | **Event-Driven, 13D & Policy** | Schedule 13D activist campaigns, M&A/spinoffs, federal contracts, Phase 2/3 trials, and lobbying |
+| `openpit://skills/peer-comps-valuation` | **Peer Comps & Valuation Bands** | US/global trading comps tables, 5Y-10Y PIT historical multiple bands, segments, and pay-for-performance |
 
 ---
 
 ## Get an OpenPIT API Key
 
-- **3-Day Free Trial:** https://openpit.ridireresearch.com/#trial
+- **3-Day Free Trial:** https://openpit.ridireresearch.com/#demo
 - **Pro ($99/mo or $990/yr, self-serve):** https://openpit.ridireresearch.com/#pricing
 - **Boutique ($10,000/yr, up to 12 seats) & Institutional ($25,000/yr, up to 40 seats):** https://openpit.ridireresearch.com/#pricing
 - **Full Documentation:** https://openpit.ridireresearch.com/docs/

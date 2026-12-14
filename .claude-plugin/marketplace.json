@@ -5,13 +5,13 @@
     "email": "adam@ridireresearch.com"
   },
   "metadata": {
-    "description": "8 institutional point-in-time quantitative research skills for OpenPIT MCP — autonomous quant backtesting, survivorship audits, 506-column ML Parquet pipelines, forensic short screening, smart-money flows, and macro liquidity regimes.",
-    "version": "1.0.0"
+    "description": "12 institutional point-in-time quantitative research skills for OpenPIT MCP: autonomous quant backtesting, survivorship audits, 506-column ML Parquet pipelines, forensic short screening, smart-money flows, macro liquidity regimes, earnings/NLP event studies, credit distress, activist/policy catalysts, and peer comps.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "openpit-quant",
-      "description": "Complete OpenPIT quant research skill pack (AutoQuant orchestrator + 7 specialized PIT domain skills) powered by https://api.ridireresearch.com/mcp.",
+      "description": "Complete OpenPIT quant research skill pack (AutoQuant orchestrator + 11 specialized PIT domain skills) powered by https://api.ridireresearch.com/mcp.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -22,7 +22,11 @@
         "./04-forensic-short-screening",
         "./05-smart-money-flow-signals",
         "./06-macro-liquidity-regime",
-        "./07-quant-ic-memo"
+        "./07-quant-ic-memo",
+        "./08-earnings-guidance-nlp",
+        "./09-credit-distress-refinancing",
+        "./10-event-driven-activist-policy",
+        "./11-peer-comps-valuation"
       ]
     }
   ]
