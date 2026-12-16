@@ -2,20 +2,20 @@
 
 [![mcptry](https://mcptry.com/badge/io.github.ridireresearch/openpit)](https://mcptry.com/servers/io.github.ridireresearch/openpit)
 
-> **12 institutional point-in-time quantitative research skills for Claude Code, Cursor, Codex, and MCP agents, powered by [Ridire Research OpenPIT](https://openpit.ridireresearch.com/)**
+> **12 institutional point-in-time quantitative research skills for Claude, Codex, Gemini, Cursor, and MCP agents, powered by [Ridire Research OpenPIT](https://openpit.ridireresearch.com/)**
 
-OpenPIT exposes **76 point-in-time financial data tools**, **35-year survivorship-free index histories** (`DJI` 1979+, `SPX` 1993+, `MID` 1995+, `NDX` 1996+, `RAY` 2005+), **171 FRED-canonical PIT macro series** (1854–2026), and **1-call 506-column ML Parquet panels** over a single remote MCP endpoint (`https://api.ridireresearch.com/mcp`).
+Financial AI workflows face a **two-layer look-ahead trap**: overwritten historical databases *and* LLM weights that already memorized past market outcomes. OpenPIT solves both by enforcing strict bitemporal PIT visibility at the schema layer (**76 hosted read-only MCP tools**, **35-year survivorship-free index histories** across `DJI` 1979+, `SPX` 1993+, `MID` & `RAY` 1995+, `NDX` 1996+, **171 FRED-canonical PIT macro series** 1854–2026, clickable `sec_filing_url` EDGAR provenance, **`pip install openpit-client`**, and **1-call 507-column ML Parquet panels** for Polars, pandas, PyArrow & ArcticDB) while letting your AI agent orchestrate deterministic quantitative pipelines rather than guessing historical picks from memory.
 
-This skill pack teaches any coding or research agent **how to orchestrate OpenPIT like a disciplined buy-side quant**: zero lookahead bias, exact SEC filing cutoffs, two-leg transaction costs, purged walk-forward ML validation, and honest attribution.
+This skill pack teaches any coding or research agent **how to orchestrate OpenPIT like a disciplined buy-side quant**: zero lookahead bias, exact SEC filing cutoffs, two-leg transaction costs, purged walk-forward ML validation, an Independent Skeptic pass, and a mandatory `VERDICT: WITHHELD` gate whenever scope or coverage diverges from the claim under test.
 
 ---
 
 ## 1-Prompt Quickstart (For AI Agents)
 
-Paste this into **Claude Code, Cursor, Codex, or Antigravity**:
+Paste this into **Claude, Codex, Gemini, Cursor, or Antigravity**:
 
 ```text
-Read https://openpit.ridireresearch.com/welcome.md and follow the instructions to connect OpenPIT and run a zero-lookahead 2020 S&P 500 audit.
+Read https://openpit.ridireresearch.com/welcome.md and follow the instructions to connect OpenPIT and verify zero-lookahead S&P 500 & forensic data.
 ```
 
 ## Claude Code Plugin Marketplace Install
@@ -31,9 +31,9 @@ Every skill in this repository is also served live over your hosted OpenPIT MCP 
 
 | MCP Resource URI | Skill | Purpose |
 | :--- | :--- | :--- |
-| `openpit://skills/autoquant` | **AutoQuant Orchestrator** | End-to-end hypothesis -> PIT pull -> walk-forward backtest -> anti-overfit audit loop |
-| `openpit://skills/pit-survivorship-audit` | **PIT & Survivorship Audit** | Verify survivorship-free indices, exact UTC filing timestamps, and restatement isolation |
-| `openpit://skills/ml-tabular-parquet-pipeline` | **ML Tabular Parquet Pipeline** | 1-call 506-column zstd Parquet -> sector-neutral Z-scores -> purged walk-forward ML |
+| `openpit://skills/autoquant` | **AutoQuant Orchestrator** | End-to-end hypothesis -> PIT pull -> Independent Skeptic pass -> walk-forward backtest -> mandatory `WITHHELD` verdict gate |
+| `openpit://skills/pit-survivorship-audit` | **PIT & Survivorship Audit** | Verify survivorship-free indices (`DJI` 1979+, `SPX` 1993+, `MID`/`RAY` 1995+, `NDX` 1996+), exact UTC timestamps, `sec_filing_url` provenance & restatement isolation |
+| `openpit://skills/ml-tabular-parquet-pipeline` | **ML Tabular Parquet Pipeline** | 1-call 507-column zstd Parquet (`pip install openpit-client`, Polars/pandas/ArcticDB) -> sector-neutral Z-scores -> purged walk-forward ML |
 | `openpit://skills/global-factor-backtesting` | **Global Factor Backtesting** | Country/sector-neutral backtests across US, Canada, Europe & APAC/EM with two-leg bps TC |
 | `openpit://skills/forensic-short-screening` | **Forensic Short Screening** | Beneish M-Score, Sloan accruals, serial restatements, 10-K diffs, debt walls, 10b5-1 sells |
 | `openpit://skills/smart-money-flow-signals` | **Smart-Money Flow Signals** | 13F crowding & QoQ deltas, N-PORT short-to-long, Form 4 cluster buys, FINRA short & dark pool |
