@@ -4,7 +4,14 @@
   "title": "OpenPIT by Ridire Research",
   "description": "35+ yr Point-in-Time SEC & global equity data, survivorship-free indices, 76 quant tools & Parquet.",
   "websiteUrl": "https://openpit.ridireresearch.com/",
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "icons": [
+    {
+      "src": "https://openpit.ridireresearch.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/ridireresearch/openpit-quant-skills",
     "source": "github"
