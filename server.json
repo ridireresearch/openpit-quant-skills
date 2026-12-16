@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ridireresearch/openpit",
+  "title": "OpenPIT by Ridire Research",
+  "description": "35+ yr Point-in-Time SEC & global equity data, survivorship-free indices, 76 quant tools & Parquet.",
+  "websiteUrl": "https://openpit.ridireresearch.com/",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/ridireresearch/openpit-quant-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ridireresearch.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key (format: Bearer op_...). Start a 3-day free trial at https://openpit.ridireresearch.com/#demo",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
