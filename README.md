@@ -1,5 +1,7 @@
 # OpenPIT Quant Skills
 
+[![mcptry](https://mcptry.com/badge/io.github.ridireresearch/openpit)](https://mcptry.com/servers/io.github.ridireresearch/openpit)
+
 > **12 institutional point-in-time quantitative research skills for Claude Code, Cursor, Codex, and MCP agents, powered by [Ridire Research OpenPIT](https://openpit.ridireresearch.com/)**
 
 OpenPIT exposes **76 point-in-time financial data tools**, **35-year survivorship-free index histories** (`DJI` 1979+, `SPX` 1993+, `MID` 1995+, `NDX` 1996+, `RAY` 2005+), **171 FRED-canonical PIT macro series** (1854–2026), and **1-call 506-column ML Parquet panels** over a single remote MCP endpoint (`https://api.ridireresearch.com/mcp`).
