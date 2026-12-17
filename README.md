@@ -48,7 +48,7 @@ Every skill in this repository is also served live over your hosted OpenPIT MCP 
 
 ## Get an OpenPIT API Key
 
-- **3-Day Free Trial (Instant Self-Serve):** https://getopenpit.com
+- **7-Day Free Trial (Instant Self-Serve):** https://getopenpit.com
 - **Pro ($99/mo or $990/yr, self-serve):** https://getopenpit.com/#pricing
 - **Boutique ($10,000/yr, up to 12 seats) & Institutional ($25,000/yr, up to 40 seats):** https://getopenpit.com/#pricing
 - **Full Documentation:** https://getopenpit.com/docs/
