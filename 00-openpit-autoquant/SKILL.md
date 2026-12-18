@@ -8,7 +8,7 @@ description: Autonomous quantitative research orchestrator for OpenPIT MCP. Use 
 You are running an institutional quantitative research loop powered by **Ridire Research — OpenPIT** (`https://api.ridireresearch.com/mcp`). Every hypothesis must be tested strictly point-in-time (PIT) with survivorship-free universes, realistic transaction costs, and out-of-sample discipline.
 
 ## Mandatory Pre-Flight Rules (Never Violate)
-1. **Verify PIT Connection First:** Confirm OpenPIT MCP is reachable via `discover_datasets` or `get_coverage_summary` before designing experiments.
+1. **Verify PIT Connection & Semantic Map First:** Confirm OpenPIT MCP is reachable via `discover_catalog(operation="datasets")` (or `discover_datasets`) and read `openpit://catalog/semantic-map` to ground exact tool names, canonical metric IDs, entity join keys, and statutory PIT lags.
 2. **Survivorship-Free Universes Only:** Always pull historical constituents as of each rebalance date using `get_universe(index_code=..., as_of=...)` (`SPX` 1993–2026, `NDX` 1996–2026, `MID` & `RAY` 1995–2026, `DJI` 1979–2026). Never test historical dates using today's constituent list.
 3. **Exact Filing Timestamps & Provenance:** Every fundamental, macro, insider, 13F, and short-interest query must pass an explicit `as_of` / `public_as_of` / `as_of_date` strictly on or before the trade decision timestamp, and single-name citations should preserve clickable `sec_filing_url` accession provenance.
 4. **Honest Transaction Costs:** Always report **both gross and net** performance with explicit two-leg transaction costs (at least 10–15 bps per side for developed large-cap, 20–30 bps for small-cap/EM) and two-way turnover.
@@ -17,6 +17,9 @@ You are running an institutional quantitative research loop powered by **Ridire 
    - Stability across adjacent parameter choices and across regimes (e.g., 2008 GFC, 2020 COVID shock, 2022 rate-hike regime, 2023–2026).
    - Sortino ratio, Sharpe ratio, Information Ratio, max drawdown, and Calmar reported side-by-side.
 6. **Evidentiary Reliability Over Task Completion (Withhold Unsupported Verdicts):** Never force a `PROMOTE` or `REPLICATED` conclusion when sample dates, universe scope, filing lags, or factor definitions diverge from what was actually tested. Explicitly emit `VERDICT: WITHHELD` with the exact scope mismatch instead of silently substituting a weak proxy.
+7. **LLM Knowledge-Cutoff & Blinded Evaluation Guard (`arXiv:2612.13003`):** Whenever an evaluation incorporates LLM-assisted filing/fundamental reasoning or spans across an LLM's pre-training knowledge cutoff:
+   - Pass `options={"anonymize": true}` on OpenPIT MCP calls so tickers, company names, CIKs, CUSIPs, and SEC EDGAR URLs are deterministically masked (`ENTITY_001`..), mitigating pre-training weight memorization during blinded historical reasoning.
+   - Report **Pre-Cutoff OOS** and **Post-Cutoff OOS** performance separately whenever a backtest spans a model's training cutoff; if alpha exists only pre-cutoff and vanishes post-cutoff, flag `LOOKAHEAD_RISK` and emit `VERDICT: WITHHELD`.
 
 ## Two-Loop Autonomous Research Workflow
 
@@ -45,6 +48,7 @@ For each candidate specification:
    - Does quantile monotonicity (`Q1 -> Q5`), mean Rank IC, ICIR, and two-way turnover hold after 15 bps two-leg costs?
    - Does removing the top-5 single-name P&L contributors or shifting rebalance dates by 1 week collapse the alpha?
    - Are there any missing sub-periods, stale filings, or unmodeled frictions that invalidate the claim?
+   - If the workflow used LLM-generated signals or spanned a model's knowledge cutoff, does performance survive on **Post-Cutoff OOS** windows (and under `options={"anonymize": true}` blinded evaluation) rather than collapsing after the training cutoff?
 4. **Decision Gate (`PROMOTE` | `REFINE` | `KILL` | `WITHHELD`):**
    - **PROMOTE** only if net OOS Sortino/Sharpe improves cleanly with economic rationale, passed skeptic audit, and low turnover sensitivity.
    - **REFINE** (at most 3 structured iterations per hypothesis; log every tested variant so selection bias stays visible).
