@@ -4,7 +4,7 @@
 
 > **12 institutional point-in-time quantitative research skills for Claude, Codex, Gemini, Cursor, and MCP agents, powered by [Ridire Research OpenPIT](https://getopenpit.com)**
 
-Financial AI workflows face a **two-layer look-ahead trap**: overwritten historical databases *and* LLM weights that already memorized past market outcomes. OpenPIT solves both by enforcing strict bitemporal PIT visibility at the schema layer (**14 consolidated read-only MCP tools spanning 76 research operations** with ~65% lower agent context overhead, **35-year survivorship-free index histories** across `DJI` 1979+, `SPX` 1993+, `MID` & `RAY` 1995+, `NDX` 1996+, **171 FRED-canonical PIT macro series** 1854–2026, clickable `sec_filing_url` EDGAR provenance, **`pip install openpit-client`**, and **1-call 507-column ML Parquet panels** for Polars, pandas, PyArrow & ArcticDB) while letting your AI agent orchestrate deterministic quantitative pipelines rather than guessing historical picks from memory.
+Financial AI workflows face a **two-layer look-ahead trap**: overwritten historical databases *and* LLM weights that already memorized past market outcomes. OpenPIT solves both by enforcing strict bitemporal PIT visibility at the schema layer (**14 consolidated read-only MCP tools spanning 78 research operations**—including natural-language `recommend_workflow` discovery and executable `audit_strategy` leak guards—with ~65% lower agent context overhead, **38+ years of SEC & global fundamentals**, **survivorship-free index histories** across `DJI` 1979+, `SPX` 1993+, `MID` & `RAY` 1995+, `NDX` 1996+, **171 FRED-canonical PIT macro series** 1854–2026, clickable `sec_filing_url` EDGAR provenance, **`pip install openpit-client`** with zero-dependency `openpit_client.audit`, and **1-call 507-column ML Parquet panels** for Polars, pandas, PyArrow & ArcticDB) while letting your AI agent orchestrate deterministic quantitative pipelines rather than guessing historical picks from memory.
 
 This skill pack teaches any coding or research agent **how to orchestrate OpenPIT like a disciplined buy-side quant**: zero lookahead bias, exact SEC filing cutoffs, two-leg transaction costs, purged walk-forward ML validation, an Independent Skeptic pass, and a mandatory `VERDICT: WITHHELD` gate whenever scope or coverage diverges from the claim under test.
 
@@ -49,6 +49,6 @@ Every skill in this repository is also served live over your hosted OpenPIT MCP 
 ## Get an OpenPIT API Key
 
 - **7-Day Free Trial (Instant Self-Serve):** https://getopenpit.com
-- **Pro ($99/mo or $990/yr, self-serve):** https://getopenpit.com/#pricing
-- **Boutique ($10,000/yr, up to 12 seats) & Institutional ($25,000/yr, up to 40 seats):** https://getopenpit.com/#pricing
+- **Pro ($99/mo per seat or $990/yr, personal & commercial research included):** https://getopenpit.com/#pricing
+- **Enterprise (pooled high-throughput keys, dedicated VPC, custom BYOL & MSA invoicing):** https://getopenpit.com/#pricing
 - **Full Documentation:** https://getopenpit.com/docs/

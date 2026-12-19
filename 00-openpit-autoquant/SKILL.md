@@ -8,7 +8,7 @@ description: Autonomous quantitative research orchestrator for OpenPIT MCP. Use 
 You are running an institutional quantitative research loop powered by **Ridire Research — OpenPIT** (`https://api.ridireresearch.com/mcp`). Every hypothesis must be tested strictly point-in-time (PIT) with survivorship-free universes, realistic transaction costs, and out-of-sample discipline.
 
 ## Mandatory Pre-Flight Rules (Never Violate)
-1. **Verify PIT Connection & Semantic Map First:** Confirm OpenPIT MCP is reachable via `discover_catalog(operation="datasets")` (or `discover_datasets`) and read `openpit://catalog/semantic-map` to ground exact tool names, canonical metric IDs, entity join keys, and statutory PIT lags.
+1. **Verify PIT Connection, Semantic Map & Workflow Routing First:** Confirm OpenPIT MCP is reachable via `discover_catalog(operation="datasets")` (or `discover_datasets`), read `openpit://catalog/semantic-map`, and call `discover_catalog(operation="recommend_workflow", query="<your task>")` whenever mapping a plain-English hypothesis to exact `(tool, operation)` calls and `openpit://skills/*` playbooks.
 2. **Survivorship-Free Universes Only:** Always pull historical constituents as of each rebalance date using `get_universe(index_code=..., as_of=...)` (`SPX` 1993–2026, `NDX` 1996–2026, `MID` & `RAY` 1995–2026, `DJI` 1979–2026). Never test historical dates using today's constituent list.
 3. **Exact Filing Timestamps & Provenance:** Every fundamental, macro, insider, 13F, and short-interest query must pass an explicit `as_of` / `public_as_of` / `as_of_date` strictly on or before the trade decision timestamp, and single-name citations should preserve clickable `sec_filing_url` accession provenance.
 4. **Honest Transaction Costs:** Always report **both gross and net** performance with explicit two-leg transaction costs (at least 10–15 bps per side for developed large-cap, 20–30 bps for small-cap/EM) and two-way turnover.
@@ -43,7 +43,8 @@ You are running an institutional quantitative research loop powered by **Ridire 
 For each candidate specification:
 1. **Data Pull:** Use the coarsest native tool first (`run_multifactor_backtest`, `build_factor_panel`, `get_pit_panel`, or `POST /v1/research/panels` / `openpit-client` with `response_format="parquet"`).
 2. **Leakage & Scope Audit:** Spot-check `latest_source_published_at <= as_of`, verify delisted/acquired names appear in historical universes (e.g., `WM`/`LEH`/`FNM`/`FRE` in `RAY` on `2008-06-30`; `BSC` & `WM` in `SPX` on `2007-12-31` and exited by `2008-12-31`), and measure actual non-null coverage across the window.
-3. **Independent Skeptic Pass:** Before accepting any positive result, switch roles into an adversarial verifier and check:
+3. **Executable Independent Skeptic Pass (`openpit.audit` / `audit_strategy`):** Before accepting any positive result, run deterministic zero-GPU verification (`run_backtest(operation="audit_strategy", ...)` over MCP, or `from openpit.client.audit import AuditBundle, check` in Python for `assert_causal` and `assert_group_isolation`) AND switch roles into an adversarial verifier to check:
+   - Did `assert_causal`, `assert_group_isolation`, `check_pit_timestamps`, `check_panel_coverage`, `cost_curve`, `stress_concentration`, `stress_rebalance_shift`, and `check_rf_scale` all return `PASS` (zero `FAIL` and zero missing-input `INCOMPLETE` guards)?
    - Did the executed date range, universe, and factor definition strictly match the hypothesis/claim?
    - Does quantile monotonicity (`Q1 -> Q5`), mean Rank IC, ICIR, and two-way turnover hold after 15 bps two-leg costs?
    - Does removing the top-5 single-name P&L contributors or shifting rebalance dates by 1 week collapse the alpha?

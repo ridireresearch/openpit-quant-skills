@@ -51,3 +51,37 @@ Never compute global means/stds across time:
 - Use **expanding or rolling time-series splits** with an **embargo / purge gap** equal to the forward return horizon (e.g., 21 trading days for monthly rebalance, 63 trading days for quarterly rebalance).
 - Keep tree complexity conservative (`max_depth=3..4`, `min_child_samples=30..50`, L2 regularization) to prevent overfitting on noisy cross-sectional equity returns.
 - Evaluate on **out-of-sample Rank IC, ICIR, long-short net Sortino/Sharpe (15 bps two-leg TC), quantile monotonicity, and feature-importance stability across folds**.
+
+## Step 5 — Downstream Python Library Traps (Never Violate)
+Even on a strictly point-in-time OpenPIT Parquet panel, downstream Python libraries silently inject look-ahead bias if called with defaults:
+1. **`pandas` stacked-panel bleed:** Never call `.rolling()`, `.shift()`, `.pct_change()`, `.diff()`, or `.ffill()` directly on a multi-ticker DataFrame—always sort by `['entity_id', 'as_of_date']` and wrap in `.groupby('entity_id')` so one issuer's history never leaks into the next.
+2. **`scikit-learn` / `LightGBM` global preprocessing:** Never run `StandardScaler().fit_transform(df)`, `SimpleImputer().fit_transform(df)`, or full-sample quantile binning across all dates. Fit scalers/imputers strictly inside each purged training fold or within a single `as_of_date` cross-section.
+3. **`vectorbt` same-bar close fills:** `Portfolio.from_signals(close, entries, exits)` defaults to executing at the signal bar's own close (`price=close`), injecting 1-bar look-ahead bias. Always shift trade signals by `+1` bar or execute at next-bar open (`open.shift(-1)` aligned causally).
+4. **`alphalens-reloaded` unlagged forward returns:** Ensure factor values indexed on date `t` are strictly known before the return start price on `t` (lag signals formed at `t` close to `t+1` before passing to `get_clean_factor_and_forward_returns`).
+5. **`empyrical` / `quantstats` risk-free rate scaling:** Never pass an annualized T-bill rate (e.g., `0.045`) where a per-period daily/monthly rate is expected—divide by `periods_per_year` (e.g., `0.045 / 252`).
+6. **Backward-fill & centered windows:** Ban `.bfill()`, `.shift(-k)` in feature code, and `.rolling(..., center=True)`.
+
+## Step 6 — Mandatory Executable Integrity Audit (`openpit.audit`)
+Before trusting any local Python ML or backtest result, run OpenPIT's deterministic zero-GPU audit suite:
+
+```python
+from openpit.client.audit import AuditBundle, check
+
+report = check(
+    AuditBundle(
+        panel=df,
+        signal_fn=compute_features_and_signal,
+        returns=oos_net_returns,
+        turnover=two_way_turnover,
+        rf=0.045,
+        rf_unit="annualized",
+        periods_per_year=12,
+        cost_floor_bps=15.0,
+        entity_pnl=per_ticker_pnl,
+        shifted_returns=lagged_execution_returns,
+    )
+)
+print(report.summary(required=["assert_causal", "assert_group_isolation", "check_pit_timestamps", "check_panel_coverage", "cost_curve"]))
+```
+
+Any `FAIL` forces `VERDICT: FAIL`; any missing required artifact returns `INCOMPLETE` and forces `VERDICT: WITHHELD` (never silently passes). Over MCP without local Python, run `run_backtest(operation="audit_strategy", ...)`.

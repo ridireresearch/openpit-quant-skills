@@ -44,3 +44,10 @@ Always report a structured side-by-side table containing:
 4. **Turnover:** `avg_two_way_turnover_q_top` and `avg_two_way_turnover_long_short`.
 5. **Signal Quality:** `mean_rank_ic`, `icir`, and full `Q1 -> Q5` monotonicity ladder.
 6. **Sensitivity Check:** Re-run with `weighting="cap"` and `transaction_cost_bps=25` to verify the alpha isn't trapped in illiquid smaller names.
+
+## Step 4 — Downstream Backtesting Traps & Executable Audit Gate
+If exporting OpenPIT signals into custom Python backtesters (`vectorbt`, `alphalens-reloaded`, `empyrical`, `quantstats`, `pandas`):
+- **Execution lag trap:** Never fill trades at the same bar's close used to compute the signal (`vectorbt` default); always lag executions to `T+1` and test sensitivity with `shifted_returns`.
+- **Cross-entity groupby trap:** Always `.sort_values(['symbol', 'as_of_date']).groupby('symbol')` before rolling/shift/ffill on multi-country stacked panels.
+- **Risk-free scaling trap:** Convert annualized `rf` to per-period (`rf / periods_per_year`) before computing daily/monthly Sharpe or Sortino.
+- **Executable audit gate:** Pass your strategy returns, two-way turnover, per-entity P&L, and shifted returns to `run_backtest(operation="audit_strategy")` (or local `openpit.client.audit.check(...)`) to verify `cost_curve` (break-even bps), `stress_concentration` (ex-top-5 P&L), `stress_rebalance_shift`, and `check_rf_scale` return `VERDICT: PROMOTE`.
