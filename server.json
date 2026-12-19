@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ridireresearch/openpit",
   "title": "OpenPIT by Ridire Research",
-  "description": "38+ yr Point-in-Time SEC & global equity data, survivorship-free indices, leak guards & 14 MCP tools.",
+  "description": "38+ yr PIT SEC & global equity data, survivorship-free indices, leak guards & 14 MCP tools.",
   "websiteUrl": "https://getopenpit.com",
   "version": "1.2.0",
   "icons": [
